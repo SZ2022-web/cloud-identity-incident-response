@@ -1,6 +1,0 @@
-| makeresults count=2
-| streamstats count AS test_row
-| eval EventCode=4732, Group_Name=if(test_row=1, "Administrators", "Users"),
-       member="SOC-Test", test_data="Synthetic"
-| search EventCode=4732 Group_Name="Administrators"
-| table test_data EventCode Group_Name member

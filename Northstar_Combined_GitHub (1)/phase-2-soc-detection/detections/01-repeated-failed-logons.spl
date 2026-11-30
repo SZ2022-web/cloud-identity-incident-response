@@ -1,6 +1,0 @@
-source="WinEventLog:Security" EventCode=4625
-| rex "Account For Which Logon Failed:\s+Security ID:[^\r\n]*\r?\n\s*Account Name:\s*(?<target_account>[^\r\n]+)"
-| eval target_account=trim(target_account)
-| search target_account="SOC-Test"
-| stats count AS failed_logons BY host target_account
-| where failed_logons >= 2

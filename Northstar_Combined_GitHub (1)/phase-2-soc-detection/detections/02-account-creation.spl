@@ -1,5 +1,0 @@
-source="WinEventLog:Security" EventCode=4720
-| rex "Subject:\s+Security ID:[^\r\n]*\r?\n\s*Account Name:\s*(?<created_by>[^\r\n]+)"
-| rex "New Account:\s+Security ID:[^\r\n]*\r?\n\s*Account Name:\s*(?<new_account>[^\r\n]+)"
-| eval created_by=trim(created_by), new_account=trim(new_account)
-| table _time EventCode new_account created_by host
